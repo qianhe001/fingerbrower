@@ -1,0 +1,87 @@
+{
+  "name": "aegis-browser-enterprise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisBrowser Enterprise - Antidetect & Multi-Environment Isolation Browser",
+  "author": "AegisBrowser Enterprise",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "build:main": "node scripts/build-main.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "dist:win": "npm run build && electron-builder --win",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.main.json",
+    "dev": "node scripts/dev.mjs",
+    "start": "electron dist-electron/main.cjs",
+    "api-server": "node dist-electron/cli-server.cjs",
+    "test": "vitest run"
+  },
+  "build": {
+    "appId": "com.aegisbrowser.enterprise",
+    "productName": "AegisBrowser Enterprise",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "dist-electron/sql-wasm.wasm"
+    ],
+    "npmRebuild": false,
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "!dist-electron/*.map",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "AegisBrowser-Enterprise-${version}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "AegisBrowser-Enterprise-${version}-Portable.${ext}"
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^0.503.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sql.js": "^1.13.0",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/sql.js": "^1.4.9",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^4.4.1",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
