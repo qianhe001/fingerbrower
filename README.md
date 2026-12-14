@@ -1,5 +1,7 @@
 # AegisBrowser Enterprise — 企业级多环境指纹隔离浏览器
 
+> **完全开源 · 无任何限制**：本项目 100% 开源（MIT License），不限浏览器环境数量、不限多开并发数、不限团队成员与分组数、不限 Local API 调用次数，无联网授权校验与付费墙，支持自由二次开发、私有化部署及商业使用。
+
 AegisBrowser Enterprise 是一款参考 AdsPower 企业版架构设计的跨平台指纹隔离浏览器控制台与内核调度引擎，面向跨境电商矩阵、海外社媒投放、自动化 RPA 与多账号安全合规团队。
 
 ## 核心能力
@@ -53,3 +55,13 @@ npm run api-server
 - `admin` / `admin123`（`owner` 超级管理员）
 - `operator` / `operator123`（`operator` 运营专员，仅可查看与启停默认分组环境）
 - `auditor` / `auditor123`（`viewer` 安全审计员，只读权限）
+
+## 下载使用
+
+可直接前往 [GitHub Releases](https://github.com/qianhe001/fingerbrower/releases) 下载打包好的 Windows x64 客户端：
+- `AegisBrowser-Enterprise-1.0.0-Setup.exe`：标准安装包（支持自定义目录与快捷方式）
+- `AegisBrowser-Enterprise-1.0.0-Portable.exe`：单文件便携版（免安装双击运行）
+
+## 开源协议 (License)
+
+本项目基于 [MIT License](./LICENSE) **完全开源，无任何功能、数量或商业使用限制**，可自由使用、修改、分发与私有化部署。
